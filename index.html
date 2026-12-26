@@ -2,35 +2,39 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hushstrike</title>
 <meta name="description" content="Hushstrike is a swipe combat game for Android. 30 worlds, 30 bosses. See the arrow, swipe, strike.">
-<meta property="og:title" content="Hushstrike"><meta property="og:description" content="See the arrow, swipe, strike. 30 worlds, 30 bosses. Coming soon to Android."><meta property="og:type" content="website"><meta property="og:image" content="a/share.jpg">
+<meta property="og:title" content="Hushstrike"><meta property="og:description" content="See the arrow, swipe, strike. 30 worlds, 30 bosses. Coming soon to Android."><meta property="og:type" content="website"><meta property="og:image" content="a/share.jpg"><meta name="theme-color" content="#1a1030">
 <link rel="icon" href="a/icon.png"><link rel="apple-touch-icon" href="a/icon.png"><link rel="stylesheet" href="a/site.css">
 </head><body>
 <header class="stage" id="stage">
-  <div class="scene" aria-hidden="true"></div>
-  <nav><a href="#play" data-tr="Oynanış">How it plays</a><a href="#bosses" data-tr="Bosslar">Bosses</a><a href="#follow" data-tr="Takip et">Follow</a><button id="lang" type="button" lang="tr">Türkçe</button></nav>
-  <div class="title"><h1><img src="a/logo.webp" alt="Hushstrike"></h1><p data-tr="Android için kaydırmalı dövüş oyunu. Çok yakında.">A swipe combat game for Android. Coming soon.</p></div>
-  <div class="fight" aria-hidden="true"><img id="hero" src="a/h_bekle1.webp" alt=""><img id="boss" src="a/s_bekle1.webp" alt=""></div>
+  <div class="scene" style="background-image:url(a/sahne.webp)" aria-hidden="true"></div><div class="dim" id="dim" aria-hidden="true"></div><div class="embers" id="embers" aria-hidden="true"></div>
+  <nav><a href="#bosses" data-tr="Bosslar">Bosses</a><a href="#play" data-tr="Oynanış">How it plays</a><a href="#follow" data-tr="Takip et">Follow</a><button id="lang" type="button">Türkçe</button></nav>
+  <div class="title"><h1><img src="a/logo.webp" alt="Hushstrike" width="150" height="30"></h1><p data-tr="Android için kaydırmalı dövüş oyunu. Çok yakında.">A swipe combat game for Android. Coming soon.</p><a class="btn" id="trailer" href="#play" data-tr="Fragmanı izle">Watch the trailer</a></div>
+  <div class="fight" id="fight" aria-hidden="true"><img id="hero" src="a/h_bekle1.webp" alt=""><img id="boss" src="a/s_bekle1.webp" alt=""></div>
   <div class="pad" id="pad" tabindex="0" role="application" aria-label="Mini fight: swipe or press W A S D to match the arrows">
-    <div class="hp" aria-hidden="true"><i id="hp"></i></div>
-    <div class="row" id="row"></div>
-    <p id="hint" aria-live="polite"></p>
+    <div class="hp" aria-hidden="true"><b data-tr="Sükût">The Hush</b><i id="hp"></i></div>
+    <div class="row" id="row"></div><p id="hint" aria-live="polite"></p>
   </div>
 </header>
 <main>
+<section class="world" id="bosses">
+  <div class="scene" id="wscene" aria-hidden="true"></div>
+  <div class="wtext"><h2 data-tr="30 dünya, 30 boss">30 worlds, 30 bosses</h2><div aria-live="polite"><h3 id="wname"></h3><p id="wplace"></p><p id="wtrick"></p></div></div>
+  <button class="wboss" id="wboss" type="button"><i></i></button>
+  <div class="thumbs" id="thumbs"></div>
+</section>
 <section class="band play" id="play"><div class="in two">
-  <video controls playsinline preload="none" poster="a/poster.jpg" width="540" height="960"><source src="a/video.mp4" type="video/mp4"></video>
+  <div class="phone"><video id="video" controls playsinline preload="none" poster="a/poster.jpg" width="540" height="960"><source src="a/video.mp4" type="video/mp4"></video></div>
   <div><h2 data-tr="Oku gör, kaydır, vur">See the arrow, swipe, strike</h2>
-  <p data-tr="Her canavarın üstünde oklar var. Sana ulaşmadan aynı yönlere kaydır, yoksa darbeyi sen yersin.">Every monster carries arrows. Swipe the same way before it reaches you, or the hit is yours.</p>
+  <p class="lead" data-tr="Her canavarın üstünde oklar var. Sana ulaşmadan aynı yönlere kaydır, yoksa darbeyi sen yersin.">Every monster carries arrows. Swipe the same way before it reaches you, or the hit is yours.</p>
   <dl><dt data-tr="Vuruşunu zamanla">Time your hit</dt><dd data-tr="Boss savaşında diziyi tamamla, işaret çizgiye gelince vur. Tam üstünde vurursan hasar artar.">In boss fights, finish the sequence and hit when the marker meets the line. A perfect hit deals more.</dd>
   <dt data-tr="Kaç ve savun">Dodge and block</dt><dd data-tr="Bosslar karşılık verir. Zıpla, eğil ya da kalkanını tam zamanında kaldır.">Bosses fight back. Jump, duck or raise your shield at the right moment.</dd>
   <dt data-tr="Hush Modu">Hush Mode</dt><dd data-tr="Her basta bir canavar. Sesini aç ve ritmi bırakma.">One monster on every beat. Turn the sound up and keep going.</dd></dl></div>
 </div></section>
-<section class="band bosses" id="bosses"><div class="in"><h2 data-tr="30 dünya, her birinin sonunda bir boss">30 worlds, a boss at the end of each</h2>
-  <p data-tr="İşte on ikisi. Gerisini oyunda göreceksin.">Here are twelve. You will meet the rest in the game.</p><ul id="blist"></ul></div></section>
-<section class="band heroes"><div class="in"><h2 data-tr="Zırhını seç, silahını güçlendir">Choose your armour, forge your weapon</h2><ul id="hlist"></ul></div></section>
-<section class="band follow" id="follow"><div class="in"><h2 data-tr="Çıktığı gün ilk sen oyna">Be there on day one</h2>
+<section class="heroes" id="heroes"><div class="scene" style="background-image:url(a/w_heroes.webp)" aria-hidden="true"></div>
+  <h2 data-tr="Zırhını seç, silahını güçlendir">Choose your armour, forge your weapon</h2><ul id="hlist"></ul><div class="flame" aria-hidden="true"></div></section>
+<section class="band follow" id="follow"><div class="in"><img src="a/icon.png" alt="" width="132" height="132"><h2 data-tr="Çıktığı gün ilk sen oyna">Be there on day one</h2>
   <p data-tr="Hushstrike, Google Play'e hazırlanıyor. Çıkış tarihini ve yeni bossları buradan duyuracağız.">Hushstrike is on its way to Google Play. We will share the release date and new bosses here.</p>
-  <div class="links"><a href="https://www.instagram.com/hushstrikegame/">Instagram</a><a href="https://www.tiktok.com/@hushstrikegame">TikTok</a><a href="https://www.youtube.com/@hushstrikegame">YouTube</a></div></div></section>
+  <div class="links"><a class="btn" href="https://www.instagram.com/hushstrikegame/">Instagram</a><a class="btn" href="https://www.tiktok.com/@hushstrikegame">TikTok</a><a class="btn" href="https://www.youtube.com/@hushstrikegame">YouTube</a></div></div></section>
 </main>
 <footer class="band"><div class="in"><span>© 2026 Yako Studios</span><a href="privacy/index.html" data-tr="Gizlilik politikası">Privacy policy</a><a href="mailto:yakogamesupport@gmail.com">yakogamesupport@gmail.com</a></div></footer>
 <script src="a/site.js"></script>
