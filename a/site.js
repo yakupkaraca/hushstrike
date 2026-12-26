@@ -40,7 +40,7 @@ const draw=()=>{row.innerHTML=seq.map((d,i)=>`<span class="${i<at?'ok':i===at?'n
 const say=()=>{hint.textContent=t(msg);$('fname').textContent=ROAD[lv][9+ +tr];if(msg==='win'){const b=document.createElement('button');b.type='button';b.id='again';b.className='btn';b.textContent=t('again');b.onclick=start;hint.append(' ',b)}};
 const next=()=>{at=0;seq=Array.from({length:ROAD[lv][5][hits]},()=>DIR[Math.random()*4|0]);draw()};
 const enter=n=>{lv=n;hits=0;const r=ROAD[n];foe.className=n>2?'last far':'far';fight.classList.remove('gone');foe.style.cssText=`--w:${r[1]};--h:${r[2]};--n:${r[3]};background-image:url(a/${r[0]}.webp)`;scene.style.backgroundImage=`url(a/${r[6]}.webp)`;stage.style.setProperty('--top',r[7]);stage.style.backgroundColor=r[7];pose(0)};
-const arrive=async()=>{foe.offsetWidth;walking=true;foe.classList.add('walk');foe.classList.remove('far');next();say();const w=calm?0:800;there=wait(w).then(()=>{walking=false;foe.classList.remove('walk')});await wait(w/3);busy=false};
+const arrive=async()=>{foe.offsetWidth;walking=true;foe.classList.add('walk');foe.classList.remove('far');next();say();const w=calm?0:800;there=wait(w).then(()=>{walking=false;foe.classList.remove('walk');for(const a of foe.getAnimations())if(a.transitionProperty)a.finish()});await wait(w/3);busy=false};
 function start(){over=false;busy=true;msg='start';play('idle');enter(0);arrive()}
 async function travel(){
   msg='next';seq=[];say();await wait(420);play('run');scene.classList.add('out');dim.style.opacity=1;await wait(430);
@@ -49,8 +49,8 @@ async function press(d){
   if(busy||over)return;
   if(d!==seq[at]){busy=true;at=0;msg='miss';draw();say();play('hurt');pose(ROAD[lv][3]-(lv>2?2:1));fight.classList.add('miss');await wait(340);fight.classList.remove('miss');play('idle');pose(0);busy=false;return}
   at++;draw();if(at<seq.length)return;
-  busy=true;await there;const u=hero.offsetWidth/176,b=foe.getBoundingClientRect(),f=fight.getBoundingClientRect(),last=lv>2;
-  fight.style.setProperty('--go',Math.max(0,b.left-f.left+b.width/2-ROAD[lv][4]*u-hero.offsetLeft-(88+48)*u)+'px');
+  busy=true;await there;const u=hero.offsetWidth/176,last=lv>2;
+  fight.style.setProperty('--go',Math.max(0,foe.offsetLeft+foe.offsetWidth/2-ROAD[lv][4]*u-hero.offsetLeft-(88+48)*u)+'px');
   play('up');fight.classList.add('go');await wait(200);play('cut');await wait(70);pose(last?2:4);fight.classList.add('ouch');hits++;draw();
   let[x,y,w]=spot(last?.38:.5,.5);w=last?188*u:110*u;fx(fight,'slash',x,y,w*.95+'px');fx(fight,'star',x,y,w*.8+'px');pop(fight,'PERFECT',x,last?spot(0,.84)[1]:`calc(${spot(0,0)[1]} - 84px)`);pop(fight,'-'+(180+lv*90+hits*60),spot(last?.55:.5,0)[0],last?spot(0,.16)[1]:`calc(${spot(0,0)[1]} - 40px)`,'dmg');stage.classList.add('quake');
   await wait(330);const dead=hits>=ROAD[lv][5].length;fight.classList.remove('ouch','go');stage.classList.remove('quake');play('idle');
