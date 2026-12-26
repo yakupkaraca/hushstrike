@@ -6,12 +6,13 @@
 <link rel="icon" href="a/icon.png"><link rel="apple-touch-icon" href="a/icon.png"><link rel="stylesheet" href="a/site.css">
 </head><body>
 <header class="stage" id="stage">
-  <div class="scene" style="background-image:url(a/sahne.webp)" aria-hidden="true"></div><div class="dim" id="dim" aria-hidden="true"></div><div class="embers" id="embers" aria-hidden="true"></div>
+  <div class="scene" id="scene" style="background-image:url(a/f_orman4.webp)" aria-hidden="true"></div><div class="dim" id="dim" aria-hidden="true"></div><div class="embers" id="embers" aria-hidden="true"></div>
   <nav><a href="#bosses" data-tr="Bosslar">Bosses</a><a href="#play" data-tr="Oynanış">How it plays</a><a href="#follow" data-tr="Takip et">Follow</a><button id="lang" type="button">Türkçe</button></nav>
-  <div class="title"><h1><img src="a/logo.webp" alt="Hushstrike" width="150" height="30"></h1><p data-tr="Android için kaydırmalı dövüş oyunu. Çok yakında.">A swipe combat game for Android. Coming soon.</p><a class="btn" id="trailer" href="#play" data-tr="Fragmanı izle">Watch the trailer</a></div>
-  <div class="fight" id="fight" aria-hidden="true"><img id="hero" src="a/h_bekle1.webp" alt=""><img id="boss" src="a/s_bekle1.webp" alt=""></div>
+  <div class="title"><h1><img src="a/logo.webp" alt="Hushstrike" width="150" height="30"></h1><p data-tr="Android için kaydırmalı dövüş oyunu. Çok yakında.">A swipe combat game for Android. Coming soon.</p><a class="btn" id="trailer" href="#play" data-tr="Oyunu izle">Watch the game</a></div>
+  <div class="fight" id="fight" aria-hidden="true"><div id="hero"></div><div id="foe"></div></div>
   <div class="pad" id="pad" tabindex="0" role="application" aria-label="Mini fight: swipe or press W A S D to match the arrows">
-    <div class="hp" aria-hidden="true"><b data-tr="Sükût">The Hush</b><i id="hp"></i></div>
+    <div class="trail" id="trail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hp" aria-hidden="true"><b id="fname"></b><i id="hp"></i></div>
     <div class="row" id="row"></div><p id="hint" aria-live="polite"></p>
   </div>
 </header>
@@ -23,12 +24,14 @@
   <div class="thumbs" id="thumbs"></div>
 </section>
 <section class="band play" id="play"><div class="in two">
-  <div class="phone"><video id="video" controls playsinline preload="none" poster="a/poster.jpg" width="540" height="960"><source src="a/video.mp4" type="video/mp4"></video></div>
+  <div class="phone"><video id="video" controls playsinline loop preload="none" poster="a/v_macera.jpg" src="a/v_macera.mp4" width="720" height="1280"></video></div>
   <div><h2 data-tr="Oku gör, kaydır, vur">See the arrow, swipe, strike</h2>
   <p class="lead" data-tr="Her canavarın üstünde oklar var. Sana ulaşmadan aynı yönlere kaydır, yoksa darbeyi sen yersin.">Every monster carries arrows. Swipe the same way before it reaches you, or the hit is yours.</p>
-  <dl><dt data-tr="Vuruşunu zamanla">Time your hit</dt><dd data-tr="Boss savaşında diziyi tamamla, işaret çizgiye gelince vur. Tam üstünde vurursan hasar artar.">In boss fights, finish the sequence and hit when the marker meets the line. A perfect hit deals more.</dd>
-  <dt data-tr="Kaç ve savun">Dodge and block</dt><dd data-tr="Bosslar karşılık verir. Zıpla, eğil ya da kalkanını tam zamanında kaldır.">Bosses fight back. Jump, duck or raise your shield at the right moment.</dd>
-  <dt data-tr="Hush Modu">Hush Mode</dt><dd data-tr="Her basta bir canavar. Sesini aç ve ritmi bırakma.">One monster on every beat. Turn the sound up and keep going.</dd></dl></div>
+  <div class="modes" id="modes">
+    <button type="button" data-v="v_macera" aria-pressed="true"><b data-tr="Macera">Adventure</b><span data-tr="Her dünyada dört bölüm ve bir boss var. Altın kazan, silahını güçlendir, yeni dünyaya geç.">Every world has four levels and a boss. Earn gold, upgrade your weapon, move on to the next world.</span></button>
+    <button type="button" data-v="v_boss" aria-pressed="false"><b data-tr="Boss savaşı">Boss fights</b><span data-tr="Diziyi tamamla, işaret çizgiye gelince vur. Boss karşılık verince kaç ya da kalkanını kaldır.">Finish the sequence and hit when the marker meets the line. When the boss strikes back, dodge or raise your shield.</span></button>
+    <button type="button" data-v="v_hush" aria-pressed="false"><b data-tr="Hush Modu">Hush Mode</b><span data-tr="Her basta bir canavar. Sesini aç, sakın durma.">One monster on every beat. Turn the sound up and don’t stop.</span></button>
+  </div></div>
 </div></section>
 <section class="heroes" id="heroes"><div class="scene" style="background-image:url(a/w_heroes.webp)" aria-hidden="true"></div>
   <h2 data-tr="Zırhını seç, silahını güçlendir">Choose your armour, forge your weapon</h2><ul id="hlist"></ul><div class="flame" aria-hidden="true"></div></section>
